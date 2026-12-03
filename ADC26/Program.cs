@@ -1,6 +1,16 @@
-﻿using ADC26.P1;
+﻿using ADC26;
+using ADC26.P1;
 using ADC26.P2;
 using ADC26.P3;
+
+ColoredConsoleWriter.WriteColored("A", ConsoleColor.Green);
+ColoredConsoleWriter.WriteColored("o", ConsoleColor.White);
+ColoredConsoleWriter.WriteColored("C", ConsoleColor.Red);
+ColoredConsoleWriter.WriteColored(" ", ConsoleColor.White);
+ColoredConsoleWriter.WriteColored("2", ConsoleColor.Green);
+ColoredConsoleWriter.WriteColored("6", ConsoleColor.Red);
+Console.WriteLine();
+Console.WriteLine();
 
 Console.WriteLine("J1 ----------");
 Problem1.Solve1();

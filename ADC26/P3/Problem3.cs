@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace ADC26.P3;
 
-public class Problem3
+public static class Problem3
 {
     private static readonly List<string> Datas = InputReader.ReadInput("P3/input.txt");
 
@@ -17,15 +17,14 @@ public class Problem3
         {
             for (int j = 0; j < formattedDatas[i].Length; j++)
             {
-                var currentItem = formattedDatas[i][j];
-                if (currentItem == '#')
+                if (formattedDatas[i][j] == '#')
                 {
                     for (int k = j + 1; k < formattedDatas[i].Length; k++)
                     {
                         if (formattedDatas[i][k] == '#')
                         {
                             //Potential square detected
-                            count += FindIfSquareByVectorisation(formattedDatas, (i, j), (i, k));
+                            count += TrySquareByVectorisation(formattedDatas, (i, j), (i, k));
                         }
                     }
                 }
@@ -39,7 +38,6 @@ public class Problem3
 
     public static void Solve2()
     {
-        //Re arrange collection
         char[][] formattedDatas = FormatInput(Datas);
 
         int count = 0;
@@ -48,8 +46,7 @@ public class Problem3
         {
             for (int j = 0; j < formattedDatas[i].Length; j++)
             {
-                var currentItem = formattedDatas[i][j];
-                if (currentItem == '#')
+                if (formattedDatas[i][j] == '#')
                 {
                     for (int i2 = i; i2 < formattedDatas.Length; i2++)
                     {
@@ -57,7 +54,7 @@ public class Problem3
                         {
                             if (formattedDatas[i2][j2] == '#')
                             {
-                                count += FindIfSquareByVectorisation(formattedDatas, (i, j), (i2, j2));
+                                count += TrySquareByVectorisation(formattedDatas, (i, j), (i2, j2));
                             }
                         }
                     }
@@ -77,7 +74,7 @@ public class Problem3
         return result;
     }
 
-    private static int FindIfSquareByVectorisation(char[][] forest, (int, int) topLeftPoint, (int, int) topRightPoint)
+    private static int TrySquareByVectorisation(char[][] forest, (int, int) topLeftPoint, (int, int) topRightPoint)
     {
         (int, int) vectorValue = (topRightPoint.Item1 - topLeftPoint.Item1, topRightPoint.Item2 - topLeftPoint.Item2); //vector between 2 top points (TL -> TR)
         (int, int) rotatedVector = (vectorValue.Item2, vectorValue.Item1 * -1);// vector rotated 90° clockwise (TL -> BL)
@@ -85,7 +82,7 @@ public class Problem3
         (int, int) bottomLeftPoint = (topLeftPoint.Item1 + rotatedVector.Item1, topLeftPoint.Item2 + rotatedVector.Item2);
         (int, int) bottomRightPoint = (topRightPoint.Item1 + rotatedVector.Item1, topRightPoint.Item2 + rotatedVector.Item2);
 
-        //Check if all values are in bound of the FOREST
+        //Check if all values are in bound of the forest
         if (bottomLeftPoint.Item1 < 0 //Smaller than row length
             || bottomLeftPoint.Item1 >= forest.Length //Bigger than row length
             || bottomLeftPoint.Item2 < 0 //Smaller than col length
@@ -95,7 +92,7 @@ public class Problem3
             return 0;
         }
 
-        //Check if all values are in bound of the FOREST
+        //Check if all values are in bound of the forest
         if (bottomRightPoint.Item1 < 0 //Smaller than row length
             || bottomRightPoint.Item1 >= forest.Length //Bigger than row length
             || bottomRightPoint.Item2 < 0 //Smaller than col length
