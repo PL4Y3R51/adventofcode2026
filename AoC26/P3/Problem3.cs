@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 
-namespace ADC26.P3;
+namespace AoC26.P3;
 
 public static class Problem3
 {

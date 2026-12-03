@@ -1,6 +1,6 @@
 using System;
 
-namespace ADC26;
+namespace AoC26;
 
 public interface IProblem
 {

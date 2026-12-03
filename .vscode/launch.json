@@ -5,10 +5,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "C#: ADC26 Debug",
+            "name": "C#: AoC26 Debug",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "${workspaceFolder}/ADC26/ADC26.csproj"
+            "projectPath": "${workspaceFolder}/AoC26/AoC26.csproj"
         },
     ]
 }

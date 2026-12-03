@@ -1,7 +1,7 @@
 using System;
 using System.Data;
 
-namespace ADC26.P1;
+namespace AoC26.P1;
 
 public static class Problem1
 {

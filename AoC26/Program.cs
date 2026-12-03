@@ -1,7 +1,7 @@
-﻿using ADC26;
-using ADC26.P1;
-using ADC26.P2;
-using ADC26.P3;
+﻿using AoC26;
+using AoC26.P1;
+using AoC26.P2;
+using AoC26.P3;
 
 ColoredConsoleWriter.WriteColored("A", ConsoleColor.Green);
 ColoredConsoleWriter.WriteColored("o", ConsoleColor.White);
@@ -29,3 +29,4 @@ Problem3.Solve1();
 Console.WriteLine();
 Problem3.Solve2();
 Console.WriteLine();
+Problem3Animate.Solve1();

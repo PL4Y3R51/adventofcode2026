@@ -1,3 +1,4 @@
 <Solution>
-  <Project Path="ADC26/ADC26.csproj" />
+  <Folder Name="/AoC26.Visual/" />
+  <Project Path="AoC26/AoC26.csproj" />
 </Solution>

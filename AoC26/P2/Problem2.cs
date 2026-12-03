@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.ConstrainedExecution;
 
-namespace ADC26.P2;
+namespace AoC26.P2;
 
 public class Problem2
 {
