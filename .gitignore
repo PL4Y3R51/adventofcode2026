@@ -1,0 +1,36 @@
+# .NET build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+
+# NuGet
+*.nupkg
+.nuget/
+packages/
+
+# Test results / coverage
+TestResults/
+coverage*.json
+coverage*.xml
+
+# IDEs
+.vs/
+.idea/
+*.swp
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Advent of Code puzzle inputs (the AoC author asks that inputs not be shared publicly)
+# Uncomment to keep them out of the repo:
+# **/input.txt
