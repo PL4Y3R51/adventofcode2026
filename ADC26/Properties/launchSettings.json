@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ADC26": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ROOT": "/home/mathis/.local/share/mise/dotnet-root"
+      }
+    }
+  }
+}
