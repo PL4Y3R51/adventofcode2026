@@ -25,7 +25,7 @@ public class Problem3
                         if (formattedDatas[i][k] == '#')
                         {
                             //Potential square detected
-                            count += FindIfSquare(formattedDatas, i, j, k);
+                            count += FindIfSquareByVectorisation(formattedDatas, (i, j), (i, k));
                         }
                     }
                 }
@@ -65,21 +65,6 @@ public class Problem3
             }
         }
         Console.WriteLine(count);
-    }
-
-    private static int FindIfSquare(char[][] forest, int rowIndex, int colIndexLeft, int colIndexRight)
-    {
-        int squareSideLength = colIndexRight - colIndexLeft;
-        int bottomRowIndex = rowIndex + squareSideLength;
-
-        if (bottomRowIndex >= forest.Length) return 0;
-
-        if (forest[bottomRowIndex][colIndexLeft] == '#'
-            && forest[bottomRowIndex][colIndexRight] == '#')
-        {
-            return 1;
-        }
-        return 0;
     }
 
     private static char[][] FormatInput(List<string> list)
