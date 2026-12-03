@@ -28,17 +28,19 @@ public class Problem3Animate
 
         for (int i = 0; i < formattedDatas.Length; i++)
         {
-            
+
             for (int j = 0; j < formattedDatas[i].Length; j++)
             {
                 if (formattedDatas[i][j] == '#')
                 {
-                    foregroundBuffer[i][j] = ConsoleColor.Green;
+                    backgroundBuffer[i][j] = ConsoleColor.Green;
+                    RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
                     for (int k = j + 1; k < formattedDatas[i].Length; k++)
                     {
                         if (formattedDatas[i][k] == '#')
                         {
-                            foregroundBuffer[i][j] = ConsoleColor.Green;
+                            backgroundBuffer[i][j] = ConsoleColor.Green;
+                            RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
                             //Potential square detected
                             count += TrySquareByVectorisation(formattedDatas, (i, j), (i, k));
                         }
@@ -65,6 +67,7 @@ public class Problem3Animate
                 }
             }
         }
+        Task.Delay(100);
     }
 
     private static char[][] FormatInput(List<string> list)
