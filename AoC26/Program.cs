@@ -29,4 +29,4 @@ Problem3.Solve1();
 Console.WriteLine();
 Problem3.Solve2();
 Console.WriteLine();
-Problem3Animate.Solve1();
+await Problem3Animate.Solve1();

@@ -7,44 +7,48 @@ public class Problem3Animate
 {
     private static readonly List<string> Datas = InputReader.ReadInput("P3/input.txt");
 
-    public static void Solve1()
+    public static async Task Solve1()
     {
         char[][] formattedDatas = FormatInput(Datas);
         ConsoleColor[][] foregroundBuffer = new ConsoleColor[formattedDatas.Length][];
         ConsoleColor[][] backgroundBuffer = new ConsoleColor[formattedDatas.Length][];
+        ConsoleColor[][] resetColor = new ConsoleColor[formattedDatas.Length][];
+
         for (int i = 0; i < backgroundBuffer.Length; i++)
         {
-            backgroundBuffer[i] = new ConsoleColor[formattedDatas.Length];
+            resetColor[i] = new ConsoleColor[formattedDatas.Length];
             foregroundBuffer[i] = new ConsoleColor[formattedDatas.Length];
-            for (int j = 0; j < backgroundBuffer[i].Length; j++)
+            for (int j = 0; j < resetColor[i].Length; j++)
             {
-                backgroundBuffer[i][j] = ConsoleColor.White;
+                resetColor[i][j] = ConsoleColor.White;
             }
         }
+        backgroundBuffer = [.. resetColor];
 
-        RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
+        await RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
 
         int count = 0;
 
         for (int i = 0; i < formattedDatas.Length; i++)
         {
-
             for (int j = 0; j < formattedDatas[i].Length; j++)
             {
                 if (formattedDatas[i][j] == '#')
                 {
                     backgroundBuffer[i][j] = ConsoleColor.Green;
-                    RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
+                    await RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
                     for (int k = j + 1; k < formattedDatas[i].Length; k++)
                     {
                         if (formattedDatas[i][k] == '#')
                         {
-                            backgroundBuffer[i][j] = ConsoleColor.Green;
-                            RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
+                            backgroundBuffer[i][k] = ConsoleColor.Yellow;
+                            await RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
                             //Potential square detected
                             count += TrySquareByVectorisation(formattedDatas, (i, j), (i, k));
                         }
                     }
+                    backgroundBuffer = [.. resetColor];
+                    await RefreshDisplay(formattedDatas, backgroundBuffer, foregroundBuffer);
                 }
             }
         }
@@ -53,7 +57,7 @@ public class Problem3Animate
 
     }
 
-    private static void RefreshDisplay(char[][] data, ConsoleColor[][] bg, ConsoleColor[][] fg)
+    private static async Task RefreshDisplay(char[][] data, ConsoleColor[][] bg, ConsoleColor[][] fg)
     {
         for (int row = 0; row < bg.Length; row++)
         {
@@ -67,7 +71,7 @@ public class Problem3Animate
                 }
             }
         }
-        Task.Delay(100);
+        await Task.Delay(100);
     }
 
     private static char[][] FormatInput(List<string> list)
