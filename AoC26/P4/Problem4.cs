@@ -44,11 +44,12 @@ public class Problem4
             {
                 if (text[j] == '?') 
                 {
-                    //it is unknown, dont treat this
+                    //Unknown, dont treat this
                     continue;
-                } // the candidate is not sets OR the candidate already is the exact same char we are testing
+                } 
                 else if (candidates[j % i] == '\0' || candidates[j % i] == text[j]) 
                 {
+                    //The candidate is not sets OR the candidate already is the exact same char we are testing -> fills the pattern
                     candidates[j % i] = text[j];
                 }
                 else
