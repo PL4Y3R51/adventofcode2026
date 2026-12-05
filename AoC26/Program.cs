@@ -2,6 +2,7 @@
 using AoC26.P1;
 using AoC26.P2;
 using AoC26.P3;
+using AoC26.P4;
 
 ColoredConsoleWriter.WriteColored("A", ConsoleColor.Green);
 ColoredConsoleWriter.WriteColored("o", ConsoleColor.White);
@@ -29,4 +30,11 @@ Problem3.Solve1();
 Console.WriteLine();
 Problem3.Solve2();
 Console.WriteLine();
-await Problem3Animate.Solve1();
+//await Problem3Animate.Solve1();
+
+
+Console.WriteLine("J4 ----------");
+Problem4.Solve1();
+Console.WriteLine();
+Problem4.Solve2();
+Console.WriteLine();
