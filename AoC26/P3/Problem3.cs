@@ -30,9 +30,7 @@ public static class Problem3
                 }
             }
         }
-
-        Console.WriteLine(count);
-
+        Console.WriteLine("Count artificial trees in grid : " + count);
     }
 
 
@@ -61,7 +59,7 @@ public static class Problem3
                 }
             }
         }
-        Console.WriteLine(count);
+        Console.WriteLine("Count artificial trees rotated : " + count);
     }
 
     private static char[][] FormatInput(List<string> list)
