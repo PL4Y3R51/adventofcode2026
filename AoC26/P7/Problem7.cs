@@ -24,8 +24,8 @@ public class Problem7
     public static void Solve2()
     {
 
-        Dictionary<string, List<string>> dico1 = [];
-        Dictionary<string, List<string>> dico2 = [];
+        Dictionary<string, List<string>> dicoIdentificationToDescription = [];
+        Dictionary<string, List<string>> dicoDescriptionToIdentification = [];
         //This one can impersonate too
         foreach (var item in Datas)
         {
@@ -36,8 +36,8 @@ public class Problem7
                 //F is after C and SHOVEL
                 var pieces = item.Split(" ");
 
-                Populate($"{pieces[3]} is after {pieces[5]} and {pieces[0]}", dico1, dico2);
-                Populate($"{pieces[5]} is after {pieces[3]} and {pieces[0]}", dico1, dico2);
+                Populate($"{pieces[3]} is after {pieces[5]} and {pieces[0]}", dicoIdentificationToDescription, dicoDescriptionToIdentification);
+                Populate($"{pieces[5]} is after {pieces[3]} and {pieces[0]}", dicoIdentificationToDescription, dicoDescriptionToIdentification);
 
             }
 
@@ -64,19 +64,19 @@ public class Problem7
                 }
 
                 var contrary = $"{contraryPieces[4]} {contraryPieces[1]} {translation[0]},{translation[1]} {contraryPieces[3]} {contraryPieces[0]}";
-                Populate(contrary, dico1, dico2);
+                Populate(contrary, dicoIdentificationToDescription, dicoDescriptionToIdentification);
             }
-            Populate(item, dico1, dico2);
+            Populate(item, dicoIdentificationToDescription, dicoDescriptionToIdentification);
         }
 
 
-        foreach (var firstStartLocation in dico1)
+        foreach (var firstStartLocation in dicoIdentificationToDescription)
         {
             foreach (var val in firstStartLocation.Value)
             {
-                foreach (var startLocations in dico2[val])
+                foreach (var startLocations in dicoDescriptionToIdentification[val])
                 {
-                    foreach (var valueImpersonatedFromFirstStartLocation in dico1[startLocations])
+                    foreach (var valueImpersonatedFromFirstStartLocation in dicoIdentificationToDescription[startLocations])
                     {
                         if (DicoFull.TryGetValue(firstStartLocation.Key, out var setStart))
                         {
@@ -90,9 +90,50 @@ public class Problem7
                 }
             }
         }
+
+        //Reduce full dico size by combining identical datas. 
+        foreach (var descriptionToIdentification in dicoDescriptionToIdentification)
+        {
+            foreach (var identification in descriptionToIdentification.Value)
+            {
+                //An identical data is when a data is at the exact same distance from a data 2 times with different names : 
+                //DQMH is -181,+27 from QMRH
+                //QD   is -181,+27 from QMRH
+                //QD and DQMH are the same point
+                //it reflects on QMRH who says 
+                //QMRH is +181,-27 from DQMH
+                //QMRH is +181,-27 from QD
+
+                //It is the same if A is between B and C
+                //And if            D is between B and C or C and B
+                //A = D;
+
+                //TODO
+            }
+        }
+
+
         HashSet<string> alreadyChecked = [];
-        var (x, y) = FindCoordinateFromMultipath("X", alreadyChecked);
-        Console.WriteLine($"X is located at ({x}, {y})");
+        try
+        {
+
+            var (x, y) = FindCoordinateFromMultipath("X", alreadyChecked);
+            Console.WriteLine($"X is located at ({x}, {y})");
+        }
+        catch (System.Exception)
+        {
+            //Didnt work :(            
+            foreach (var item in alreadyChecked)
+            {
+                if(DicoFull.TryGetValue(item, out var value1)){
+                    Console.WriteLine(item);
+                    foreach (var item2 in value1)
+                    {
+                        Console.WriteLine(item2);
+                    }
+                }
+            }
+        }
     }
 
     private static (int x, int y) FindCoordinate(string locationName)
@@ -169,10 +210,22 @@ public class Problem7
                 }
                 else if (location.Contains("after"))
                 {
-                    
                     try
                     {
-                       
+                        var side = words[3];
+                        var middle = words[5];
+                        try
+                        {
+                            alreadyChecked.Add(locationName);
+                            var (sideX, sideY) = FindCoordinateFromMultipath(side, alreadyChecked);
+                            var (middleX, middleY) = FindCoordinateFromMultipath(middle, alreadyChecked);
+
+                            return (middleX + (middleX - sideX), middleY + (middleY - sideY));
+                        }
+                        catch (System.Exception)
+                        {
+                            continue;
+                        }
                     }
                     catch (System.Exception)
                     {
