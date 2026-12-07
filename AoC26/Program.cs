@@ -4,6 +4,7 @@ using AoC26.P2;
 using AoC26.P3;
 using AoC26.P4;
 using AoC26.P5;
+using AoC26.P7;
 
 ColoredConsoleWriter.WriteColored("A", ConsoleColor.Green);
 ColoredConsoleWriter.WriteColored("o", ConsoleColor.White);
@@ -48,3 +49,11 @@ Console.WriteLine();
 Problem5.Solve2WithRegexOperationMatching();
 Console.WriteLine();
 
+
+
+
+Console.WriteLine("J7 ----------");
+Problem7.Solve1();
+Console.WriteLine();
+Problem7.Solve2();
+Console.WriteLine();
