@@ -21,31 +21,6 @@ public class Problem7
         Console.WriteLine($"SHOVEL is located at ({x}, {y})");
     }
 
-    private static void Populate(string item, Dictionary<string, List<string>> dico1, Dictionary<string, List<string>> dico2)
-    {
-         var locationStart = item.Split(" ")[0];
-
-            var locationInfos = item[item.IndexOf(' ')..];
-
-            if (dico1.TryGetValue(locationStart, out var listInfos))
-            {
-                listInfos.Add(locationInfos);
-            }
-            else
-            {
-                dico1.Add(locationStart, [locationInfos]);
-            }
-
-            if (dico2.TryGetValue(locationInfos, out var listStart))
-            {
-                listStart.Add(locationStart);
-            }
-            else
-            {
-                dico2.Add(locationInfos, [locationStart]);
-            }
-    }
-
     public static void Solve2()
     {
 
@@ -54,6 +29,18 @@ public class Problem7
         //This one can impersonate too
         foreach (var item in Datas)
         {
+            if (item.Contains("between"))
+            {
+                //SHOVEL is between F and C can also be 
+                //C is after F and SHOVEL
+                //F is after C and SHOVEL
+                var pieces = item.Split(" ");
+
+                Populate($"{pieces[3]} is after {pieces[5]} and {pieces[0]}", dico1, dico2);
+                Populate($"{pieces[5]} is after {pieces[3]} and {pieces[0]}", dico1, dico2);
+
+            }
+
             if (item.Contains("from"))
             {
                 //Create the "contrary" C is -91,+60 from D --> D is +91,-60 from C
@@ -79,8 +66,7 @@ public class Problem7
                 var contrary = $"{contraryPieces[4]} {contraryPieces[1]} {translation[0]},{translation[1]} {contraryPieces[3]} {contraryPieces[0]}";
                 Populate(contrary, dico1, dico2);
             }
-
-           Populate(item, dico1, dico2);
+            Populate(item, dico1, dico2);
         }
 
 
@@ -181,6 +167,18 @@ public class Problem7
                         continue;
                     }
                 }
+                else if (location.Contains("after"))
+                {
+                    
+                    try
+                    {
+                       
+                    }
+                    catch (System.Exception)
+                    {
+                        continue;
+                    }
+                }
                 else
                 {
                     var coordinate = words[3].Split(",");
@@ -191,6 +189,32 @@ public class Problem7
 
         throw new Exception("This path ends here without giving a possible answer, find another.");
     }
+
+    private static void Populate(string item, Dictionary<string, List<string>> dico1, Dictionary<string, List<string>> dico2)
+    {
+        var locationStart = item.Split(" ")[0];
+
+        var locationInfos = item[item.IndexOf(' ')..];
+
+        if (dico1.TryGetValue(locationStart, out var listInfos))
+        {
+            listInfos.Add(locationInfos);
+        }
+        else
+        {
+            dico1.Add(locationStart, [locationInfos]);
+        }
+
+        if (dico2.TryGetValue(locationInfos, out var listStart))
+        {
+            listStart.Add(locationStart);
+        }
+        else
+        {
+            dico2.Add(locationInfos, [locationStart]);
+        }
+    }
+
 }
 
 
