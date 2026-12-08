@@ -54,7 +54,7 @@ Console.WriteLine();
 Console.WriteLine("J6 ----------");
 Problem6.Solve1();
 Console.WriteLine();
-//Problem6.Solve2();
+Problem6.Solve2();
 Console.WriteLine();
 
 Console.WriteLine("J7 ----------");
