@@ -6,6 +6,7 @@ using AoC26.P4;
 using AoC26.P5;
 using AoC26.P6;
 using AoC26.P7;
+using AoC26.P8;
 
 ColoredConsoleWriter.WriteColored("A", ConsoleColor.Green);
 ColoredConsoleWriter.WriteColored("o", ConsoleColor.White);
@@ -59,5 +60,11 @@ Console.WriteLine();
 Console.WriteLine("J7 ----------");
 Problem7.Solve1();
 Console.WriteLine();
-Problem7.Solve2();
+//Problem7.Solve2();
+Console.WriteLine();
+
+Console.WriteLine("J8 ----------");
+Problem8.Solve1();
+Console.WriteLine();
+Problem8.Solve2();
 Console.WriteLine();
