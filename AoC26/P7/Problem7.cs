@@ -69,11 +69,60 @@ public class Problem7
             Populate(item, dicoIdentificationToDescription, dicoDescriptionToIdentification);
         }
 
+        //Reduce full dico size by combining identical datas.
+        List<(string, string)> duplicates = [];
+        foreach (var identificationToDescription in dicoIdentificationToDescription)
+        {
+            //List all elements that contains a "duplication pattern" for the "from"
+            var ident = identificationToDescription.Value.Where(description => description.Contains("from"))
+                                                         .CountBy(description => description[..description.LastIndexOfAnyWhiteSpace()])
+                                                         .Where(c => c.Value > 1);
+
+            foreach (var item in ident)
+            {
+                //Console.WriteLine(identificationToDescription.Key + " -> " + item);
+
+                var list = identificationToDescription.Value.Where(x => x.Contains(item.Key)).ToArray();
+
+                var item1 = list[0][(list[0].LastIndexOfAnyWhiteSpace() + 1)..];
+                var item2 = list[1][(list[1].LastIndexOfAnyWhiteSpace() + 1)..];
+
+                //Console.WriteLine(item1 + " " + item2);
+                duplicates.Add((item1, item2));
+            }
+
+
+            //An identical data is when a data is at the exact same distance from a data 2 times with different names : 
+            //DQMH is -181,+27 from QMRH
+            //QD   is -181,+27 from QMRH
+            //QD and DQMH are the same point
+            //it reflects on QMRH who says 
+            //QMRH is +181,-27 from DQMH
+            //QMRH is +181,-27 from QD
+
+            //It is the same if A is between B and C
+            //And if            D is between B and C or C and B
+            //A = D;
+
+            //TODO
+
+        }
+
+        foreach (var (toReplace, replaceBy) in duplicates)
+        {
+            MatchIdToDeBy(dicoIdentificationToDescription, toReplace, replaceBy);
+            MatchDeToIdBy(dicoDescriptionToIdentification, toReplace, replaceBy);
+        }
+
 
         foreach (var firstStartLocation in dicoIdentificationToDescription)
         {
             foreach (var val in firstStartLocation.Value)
             {
+                if (!dicoDescriptionToIdentification.TryGetValue(val, out _))
+                {
+                    dicoDescriptionToIdentification.Add(val, []);
+                }
                 foreach (var startLocations in dicoDescriptionToIdentification[val])
                 {
                     foreach (var valueImpersonatedFromFirstStartLocation in dicoIdentificationToDescription[startLocations])
@@ -91,46 +140,78 @@ public class Problem7
             }
         }
 
-        //Reduce full dico size by combining identical datas. 
-        foreach (var descriptionToIdentification in dicoDescriptionToIdentification)
+        HashSet<string> alreadyChecked = [];
+        var (x, y) = FindCoordinateFromMultipath("X", alreadyChecked);
+        Console.WriteLine($"X is located at ({x}, {y})");
+    }
+
+    private static void MatchIdToDeBy(Dictionary<string, List<string>> dico, string toReplace, string replaceBy)
+    {
+        if (dico.TryGetValue(toReplace, out var list))
         {
-            foreach (var identification in descriptionToIdentification.Value)
+            foreach (var item in list)
             {
-                //An identical data is when a data is at the exact same distance from a data 2 times with different names : 
-                //DQMH is -181,+27 from QMRH
-                //QD   is -181,+27 from QMRH
-                //QD and DQMH are the same point
-                //it reflects on QMRH who says 
-                //QMRH is +181,-27 from DQMH
-                //QMRH is +181,-27 from QD
-
-                //It is the same if A is between B and C
-                //And if            D is between B and C or C and B
-                //A = D;
-
-                //TODO
+                if (dico.TryGetValue(replaceBy, out list))
+                {
+                    list.Add(item);
+                }
+                else
+                {
+                    list = [item];
+                    dico.Add(replaceBy, list);
+                }
             }
         }
 
+        dico.Remove(toReplace);
 
-        HashSet<string> alreadyChecked = [];
-        try
+        foreach (var kv in dico)
         {
-
-            var (x, y) = FindCoordinateFromMultipath("X", alreadyChecked);
-            Console.WriteLine($"X is located at ({x}, {y})");
-        }
-        catch (System.Exception)
-        {
-            //Didnt work :(            
-            foreach (var item in alreadyChecked)
+            for (int i = 0; i < kv.Value.Count; i++)
             {
-                if(DicoFull.TryGetValue(item, out var value1)){
-                    Console.WriteLine(item);
-                    foreach (var item2 in value1)
-                    {
-                        Console.WriteLine(item2);
-                    }
+                kv.Value[i] = " " + kv.Value[i] + " ";
+                kv.Value[i] = kv.Value[i].Replace($" {toReplace} ", $" {replaceBy} ").Trim();
+            }
+        }
+    }
+
+    private static void MatchDeToIdBy(Dictionary<string, List<string>> dico, string toReplace, string replaceBy)
+    {
+        List<(string oldK, string newK)> keyList = [];
+
+        foreach (var kv in dico)
+        {
+            //Change keys
+            string newKey = " " + kv.Key + " ";
+            newKey = $" {newKey.Replace($" {toReplace} ", $" {replaceBy} ").Trim()}";
+            if (!newKey.Equals(kv.Key))
+            {
+                keyList.Add((kv.Key, newKey));
+            }
+        }
+
+        foreach ((string oldK, string newK) in keyList)
+        {
+            if (dico.TryGetValue(newK, out var list))
+            {
+                list.AddRange(dico[oldK]);
+            }
+            else
+            {
+                list = [.. dico[oldK]];
+                dico.Add(newK, list);
+            }
+            dico.Remove(oldK);
+        }
+
+        //Change in values
+        foreach (var kv in dico)
+        {
+            for (int i = 0; i < kv.Value.Count; i++)
+            {
+                if (kv.Value[i] == toReplace)
+                {
+                    kv.Value[i] = replaceBy;
                 }
             }
         }
